@@ -1,0 +1,1 @@
+Coin inheritance examples.
