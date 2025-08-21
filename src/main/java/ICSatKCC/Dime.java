@@ -1,17 +1,16 @@
 package ICSatKCC;
-
 /**
-* Dime .10 value Coin Subclass.
+* Dime Coin Subclass
 * @author Lisa Miller
-* @since 1/24/22
+* @since 9/9/2017
 */
 public class Dime extends Coin {
 
-    /**
-    * Constructor, needs no parameters.
-    * Sends default Dime values
-    */
-   public Dime() {
-      super(.10, "Dime", "Franklin D. Roosevelt", "torch");
-   }
+  public Dime(){
+    super(.10,"dime");
+  }
+  //required by Coin abstract class
+  public String getBack(){
+    return "torch";
+  }
 }
