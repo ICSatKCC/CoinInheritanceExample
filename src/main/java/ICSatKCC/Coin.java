@@ -1,46 +1,48 @@
 package ICSatKCC;
 
+import java.util.Random;
 /**
-* Basic Coin super class.
+* Flippable Coin super class.
 * @author Lisa Miller
-* @since 1/24/22
+* @since 9/9/2017
 */
 
-public class Coin {
+public class Coin implements Flippable {
    //instance variables
    /** the Coin value. */
    private double value;
-   /** the name of the Coin type. */
+   /** The Coin name. */
    private String name;
-   /** the image on the front of the Coin. */
-   private String front;
-   /** the image on the back. */
-   private String back;
+   /** The coin color. */
+   private String color;
+   //added for flippable
+   /** The Coin side facing up. */
+   private int upSide;
+   /** The Coin side facing down. */
+   private int downSide;
    
    /** 
    * Two parameter constructor.
    * @param newValue the coin value
    * @param newName the coin type name
    */
-   public Coin(double newValue, String newName, String newFront, String newBack) {
+   public Coin(double newValue, String newName) {
       this.value = newValue;
       this.name = newName;
-      this.front = newFront;
-      this.back = newBack;
+      this.toss(); //randomly set upside/downSide
    }
 
    //get methods
    /**
    * Gets the value of this Coin.
-   * @return the value of the Coin.
+   * @return the value
    */
    public double getValue() {
       return this.value; 
    }
-   
    /**
    * Gets the name of this Coin.
-   * @return the name of the Coin.
+   * @return the name
    */
    public String getName() {
       return this.name;
@@ -48,35 +50,58 @@ public class Coin {
    
    /**
    * Gets the color of this Coin.
-   * Always returns Silver as the default color.
-   * @return the color of the Coin, Silver.
+   * @return "Silver by default
    */
    public String getColor() {
       return "Silver";
    }
    
+
    /**
-   * Gets the description of the front image.
-   * @return the front of the Coin.
+   * Switches value of upSide and downSide.
    */
-   public String getFront() {
-      return this.front;
+   @Override
+   public void flip() {
+      if (upSide == 0) {
+         upSide = 1;
+         downSide = 0;
+      } 
+      else {
+         upSide = 0;
+         downSide = 1;
+      }
    }
    
    /**
-   * Gets the description of the back image.
-   * @return the back of the Coin.
+   * Randomly sets upSide and corresponding downSide.
    */
-   public String getBack() {
-      return this.back;
+   @Override	
+   public void toss() {
+      Random r = new Random();
+      upSide = r.nextInt(2);
+      if (upSide == 0) {
+         downSide = 1;
+      } 
+      else { 
+         downSide = 0;
+      }
    }
    
    /**
-   * Sets the description of the back image.
-   * @param the back of the Coin.
+   * Returns the upSide.
+   * @return the up facing side
    */
-   public void setBack(String newBack) {
-      this.back = newBack;
+   @Override
+   public int getUpSide() {
+      return upSide;
    }
-  
+   
+   /**
+   * Sets the upSide.
+   * @param i the new up facing side
+   */
+   @Override
+   public void setUpSide(int i) {
+      upSide = i;
+   }
 }
