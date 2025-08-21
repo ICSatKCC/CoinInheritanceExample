@@ -1,0 +1,45 @@
+@startuml Coins
+package ICSatKCC {
+  class Coin {
+    - value : double
+    - name : String
+    - front : String
+    - back : String
+    + Coin(double, String, String, String)
+    + getValue() : double
+    + getName() : String
+    + getColor() : String
+    + getFront() : String
+    + getBack() : String
+  }
+
+  class Penny extends Coin {
+    + Penny()
+    + getColor() : String
+  }
+  class Nickel extends Coin {
+    + Nickel()
+  }
+  class Dime extends Coin {
+    + Dime()
+  }
+  class Quarter extends Coin {
+    + Quarter()
+    + Quarter(String)
+  }
+  class HalfDollar extends Coin {
+    + HalfDollar()
+  }
+  class DollarCoin extends Coin {
+    + DollarCoin()
+    + getColor() : String
+  }
+
+  Coin <|-- Penny
+  Coin <|-- Nickel
+  Coin <|-- Dime
+  Coin <|-- Quarter
+  Coin <|-- HalfDollar
+  Coin <|-- DollarCoin
+}
+@enduml
