@@ -1,27 +1,18 @@
 package ICSatKCC;
 /**
-* Penny .01 value Coin Subclass.
+* Penny Coin Subclass
 * @author Lisa Miller
-* @since 1/24/22
+* @since 9/9/2017
 */
 public class Penny extends Coin {
 
-  /**
-  * Constructor, needs no parameters.
-  * Sends default Penny values
-  */
-   public Penny() {
-      super(.01, "Penny", "Abraham Lincoln", "Lincoln Memorial");
-   }
-   
+  public Penny(){
+    super(.01,"penny", "copper");
+  }
+  
+  //required by Coin abstract class
+  public String getBack(){
+    return "shield";
+  }
 
-   /**
-   * Gets the color of a Penny.
-   * Overrides superclass getColor method
-   * @return the color of a Penny Coin.
-   */
-   @Override
-   public String getColor() {
-      return "Copper";
-   }
 }
